@@ -142,3 +142,60 @@ echo \
 
 }
 ' > "$name.css"
+
+# flake.nix
+echo \
+"
+{
+  description = \"$name\";
+
+  inputs = {
+    nixpkgs.url = \"github:nixos/nixpkgs/nixos-26.05\";
+
+    nmm-ocaml = {
+      url = \"github:ericjohannesson/nmm-ocaml\";
+      inputs.nixpkgs.follows = \"nixpkgs\";
+    };
+
+    iosevka-custom = {
+      url = \"github:ericjohannesson/iosevka-custom-fixed-sans-extended\";
+      inputs.nixpkgs.follows = \"nixpkgs\";
+    };
+
+    make-subset-font-css = {
+      url = \"github:no-markup-markup/make-subset-font-css\";
+      inputs.nixpkgs.follows = \"nixpkgs\";
+      inputs.iosevka-custom.follows = \"iosevka-custom\";
+    };
+  };
+
+  outputs = inputs: {
+    devShells = builtins.mapAttrs (system: pkgs: {
+      default = pkgs.callPackage ./shell.nix { inherit inputs; };
+    }) inputs.nixpkgs.legacyPackages;
+
+  };
+}
+" > flake.nix
+
+# shell.nix
+echo \
+'
+{ pkgs ? import <nixpkgs> { }, inputs, ... }:
+
+let
+  flakes = builtins.mapAttrs (key: value:
+    value.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ) inputs;
+in
+
+pkgs.mkShell {
+  packages = [
+    flakes.nmm-ocaml
+    flakes.iosevka-custom
+    flakes.make-subset-font-css
+    pkgs.chromium
+  ];
+  shellHook = "export PS1=\"(dev-shell) $PS1\"";
+}
+' > shell.nix
