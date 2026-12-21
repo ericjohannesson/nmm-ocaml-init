@@ -199,3 +199,12 @@ pkgs.mkShell {
   shellHook = "export PS1=\"(dev-shell) $PS1\"";
 }
 ' > shell.nix
+
+# README.md
+echo \
+"# $name
+
+To get started with the project, run \`git init\`
+followed by \`git add .\`, and then run \`nix develop\`.
+In the nix-shell, run \`make\`.
+" > README.md
