@@ -157,13 +157,18 @@ echo \
       inputs.nixpkgs.follows = \"nixpkgs\";
     };
 
+    insert-links-and-images = {
+      url = \"github:ericjohannesson/insert-links-and-images\";
+      inputs.nixpkgs.follows = \"nixpkgs\";
+    };
+
     iosevka-custom = {
       url = \"github:ericjohannesson/iosevka-custom-fixed-sans-extended\";
       inputs.nixpkgs.follows = \"nixpkgs\";
     };
 
     make-subset-font-css = {
-      url = \"github:no-markup-markup/make-subset-font-css\";
+      url = \"github:ericjohannesson/make-subset-font-css\";
       inputs.nixpkgs.follows = \"nixpkgs\";
       inputs.iosevka-custom.follows = \"iosevka-custom\";
     };
@@ -192,6 +197,7 @@ in
 pkgs.mkShell {
   packages = [
     flakes.nmm-ocaml
+    flakes.insert-links-and-images
     flakes.iosevka-custom
     flakes.make-subset-font-css
     pkgs.chromium
