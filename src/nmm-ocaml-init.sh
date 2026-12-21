@@ -30,36 +30,70 @@ echo \
 "
 .PHONY: default clean format
 
-default: $name.txt $name.html #$name.pdf
+default: $name.txt $name.html $name.pdf
+
+clean:
+	rm -f *.txt *.html *.pdf iosevka.css
+
+format: $name.nmm
+	nmm-ocaml nmm-of-nmm --trim $name.nmm > $name.format.nmm
+	mv $name.format.nmm $name.nmm
 
 $name.txt: $name.nmm
 	nmm-ocaml txt-of-nmm \\
 		$name.nmm > $name.txt
 
-$name.html: $name.nmm $name.css
-	nmm-ocaml html-of-nmm \\
-		--internal-css $name.css \\
-		$name.nmm | insert-links-and-images > $name.html
+$name.blind.txt: $name.nmm
+	nmm-ocaml txt-of-nmm \\
+		--blind \\
+		$name.nmm > $name.blind.txt
 
 $name.pdf: $name.html
 	chromium --headless \\
 		--disable-gpu \\
+		--no-sandbox \\
 		--print-to-pdf=$name.pdf $name.html
 
-clean:
-	rm -f $name.txt $name.html $name.pdf
+$name.blind.pdf: $name.blind.html
+	chromium --headless \\
+		--disable-gpu \\
+		--no-sandbox \\
+		--print-to-pdf=$name.blind.pdf $name.blind.html
 
-format: $name.nmm
-	nmm-ocaml nmm-of-nmm --trim $name.nmm > $name.temp
-	mv $name.temp $name.nmm
+$name.html: $name.iosevka.html
+	make-subset-font-css $name.iosevka.html $name.iosevka.html \\
+		> $name.html
+
+$name.blind.html: $name.blind.iosevka.html
+	make-subset-font-css $name.blind.iosevka.html $name.blind.iosevka.html \\
+		> $name.blind.html
+
+$name.iosevka.html: $name.nmm $name.css iosevka.css
+	nmm-ocaml html-of-nmm \\
+		--internal-css $name.css \\
+		--internal-css iosevka.css \\
+		$name.nmm | insert-links-and-images > $name.iosevka.html
+
+$name.blind.iosevka.html: $name.nmm $name.css iosevka.css
+	nmm-ocaml html-of-nmm \\
+		--blind \\
+		--internal-css $name.css \\
+		--internal-css iosevka.css \\
+		$name.nmm | insert-links-and-images > $name.blind.iosevka.html
+
+iosevka.css:
+	iosevka-custom-css 'iosevka' > iosevka.css
+	echo '.doc { font-family : iosevka; }' >> iosevka.css
+	echo '@media print { html { font-family : iosevka; } }' >> iosevka.css
 " > Makefile
 
 # .gitignore
 echo \
 "
-$name.txt
-$name.html
-$name.pdf
+*.txt
+*.html
+*.pdf
+iosevka.css
 " > .gitignore
 
 # css
