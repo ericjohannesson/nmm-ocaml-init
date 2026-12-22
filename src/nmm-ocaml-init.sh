@@ -200,7 +200,7 @@ pkgs.mkShell {
     flakes.insert-links-and-images
     flakes.iosevka-custom
     flakes.make-subset-font-css
-    pkgs.chromium
+    pkgs.ungoogled-chromium
   ];
   shellHook = ''
     export PS1=\"($name-shell) \$PS1\";
