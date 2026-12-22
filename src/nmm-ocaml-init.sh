@@ -33,7 +33,7 @@ echo \
 default: $name.txt $name.html $name.pdf
 
 clean:
-	git clean -fdX
+	rm -f *.txt *.html *.pdf iosevka.css
 
 format: $name.nmm
 	nmm-ocaml nmm-of-nmm --trim $name.nmm > $name.format.nmm
@@ -185,12 +185,12 @@ echo \
 
 # shell.nix
 echo \
-'
+"
 { pkgs ? import <nixpkgs> { }, inputs, ... }:
 
 let
   flakes = builtins.mapAttrs (key: value:
-    value.packages.${pkgs.stdenv.hostPlatform.system}.default
+    value.packages.\${pkgs.stdenv.hostPlatform.system}.default
   ) inputs;
 in
 
@@ -202,15 +202,22 @@ pkgs.mkShell {
     flakes.make-subset-font-css
     pkgs.chromium
   ];
-  shellHook = "export PS1=\"(dev-shell) $PS1\"";
+  shellHook = ''
+    export PS1=\"($name-shell) \$PS1\";
+  '';
 }
-' > shell.nix
+" > shell.nix
 
 # README.md
 echo \
 "# $name
 
-To get started with the project, run \`git init\`
-followed by \`git add .\`, and then run \`nix develop\`.
-In the nix-shell, run \`make\`.
+To get started with the project, first run
+\`\`\`
+nix develop
+\`\`\`
+This will create shell where you can run
+\`\`\`
+make [<target>]
+\`\`\`
 " > README.md
