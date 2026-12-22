@@ -33,7 +33,7 @@ echo \
 default: $name.txt $name.html $name.pdf
 
 clean:
-	rm -f *.txt *.html *.pdf iosevka.css
+	git clean -fdX
 
 format: $name.nmm
 	nmm-ocaml nmm-of-nmm --trim $name.nmm > $name.format.nmm
