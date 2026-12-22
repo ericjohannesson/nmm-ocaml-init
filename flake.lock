@@ -1,0 +1,114 @@
+{
+  "nodes": {
+    "insert-links-and-images": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797893708,
+        "narHash": "sha256-nxKpekyfeXeGmjVr+TYaxwPw5O3y0SQyivap6yxtIEw=",
+        "owner": "ericjohannesson",
+        "repo": "insert-links-and-images",
+        "rev": "447a3a679046fd0a24163e7905e0c3e1972b31e1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ericjohannesson",
+        "repo": "insert-links-and-images",
+        "type": "github"
+      }
+    },
+    "iosevka-custom": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797680841,
+        "narHash": "sha256-CgmDAcBrpazJVc3EWEt7tgur7psfMOWQ1CWHLOPGc3k=",
+        "owner": "ericjohannesson",
+        "repo": "iosevka-custom-fixed-sans-extended",
+        "rev": "5a21e54a75509af8c77c373a32bb62543229a045",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ericjohannesson",
+        "repo": "iosevka-custom-fixed-sans-extended",
+        "type": "github"
+      }
+    },
+    "make-subset-font-css": {
+      "inputs": {
+        "iosevka-custom": [
+          "iosevka-custom"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797683142,
+        "narHash": "sha256-49sip7zHyO/dHsoVKrWZBpa+x74bK+Gp3PBriRtLu88=",
+        "owner": "ericjohannesson",
+        "repo": "make-subset-font-css",
+        "rev": "5e687822f1e5c31d5d36ed1850b73000c3f87977",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ericjohannesson",
+        "repo": "make-subset-font-css",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797783218,
+        "narHash": "sha256-H5FnbjfEJTvkQucHt5CnEaFY4FJnNf8LvGdkVTjKRNI=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "9412c2842aee838d1bcee360844529da829c1c21",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nmm-ocaml": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797869951,
+        "narHash": "sha256-E0IXiDwCPl5iC6gNiFEuTp7n+rvN17pfRJjtqv1SdqY=",
+        "owner": "ericjohannesson",
+        "repo": "nmm-ocaml",
+        "rev": "502afd741f9137373679a5d4b92e5160db5d6727",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ericjohannesson",
+        "repo": "nmm-ocaml",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "insert-links-and-images": "insert-links-and-images",
+        "iosevka-custom": "iosevka-custom",
+        "make-subset-font-css": "make-subset-font-css",
+        "nixpkgs": "nixpkgs",
+        "nmm-ocaml": "nmm-ocaml"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
