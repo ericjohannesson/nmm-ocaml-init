@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797893708,
-        "narHash": "sha256-nxKpekyfeXeGmjVr+TYaxwPw5O3y0SQyivap6yxtIEw=",
+        "lastModified": 1797941840,
+        "narHash": "sha256-saKHjPtUCEDZUk0DlJ4bRS7bVHUt4T2iQ9Jo3Ig6cTY=",
         "owner": "ericjohannesson",
         "repo": "insert-links-and-images",
-        "rev": "447a3a679046fd0a24163e7905e0c3e1972b31e1",
+        "rev": "981c38cb9072cf9601d0af9a9d83b802ab77de5f",
         "type": "github"
       },
       "original": {
