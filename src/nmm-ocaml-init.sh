@@ -22,6 +22,12 @@ END	PREAMBLE
 TITLE:
 	$name
 
+AUTHOR:
+	Your Name
+
+DATE:
+	auto
+
 This is the default nmm-ocaml-init document.
 " > "$name.nmm"
 
