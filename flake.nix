@@ -32,7 +32,7 @@
   let mypkgs =
     builtins.mapAttrs (system: pkgs: {
         gnumake = pkgs.gnumake;
-        chromium = pkgs.chromium;
+        chromium = pkgs.ungoogled-chromium;
         nmm-ocaml = inputs.nmm-ocaml.packages.${system}.default;
         insert-links-and-images = inputs.insert-links-and-images.packages.${system}.default;
         iosevka-custom = inputs.iosevka-custom.packages.${system}.default;
