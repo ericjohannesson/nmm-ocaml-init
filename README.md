@@ -1,3 +1,4 @@
-# nmm-ocaml-init
+# nmm-ocaml-utils
 
-A script for initializing an nmm-ocaml project.
+All the tools you need for producing documents with nmm-ocaml.
+
