@@ -50,11 +50,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797683142,
-        "narHash": "sha256-49sip7zHyO/dHsoVKrWZBpa+x74bK+Gp3PBriRtLu88=",
+        "lastModified": 1797940884,
+        "narHash": "sha256-tO54ul2BRlQF0GufCeZabDUUGnZOpINIDrjX99LSfms=",
         "owner": "ericjohannesson",
         "repo": "make-subset-font-css",
-        "rev": "5e687822f1e5c31d5d36ed1850b73000c3f87977",
+        "rev": "fbb572fd88c9aa94e4e6bb2bb112b39d82674200",
         "type": "github"
       },
       "original": {
