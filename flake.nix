@@ -31,6 +31,7 @@
 
   let mypkgs =
     builtins.mapAttrs (system: pkgs: {
+        gnumake = pkgs.gnumake;
         chromium = pkgs.chromium;
         nmm-ocaml = inputs.nmm-ocaml.packages.${system}.default;
         insert-links-and-images = inputs.insert-links-and-images.packages.${system}.default;
@@ -44,6 +45,7 @@
       default = pkgs.symlinkJoin {
         name = "nmm-ocaml-init";
         paths = with mypkgs.${system}; [
+          gnumake
           chromium
           nmm-ocaml
           insert-links-and-images
