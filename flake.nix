@@ -31,6 +31,7 @@
 
   let mypkgs =
     builtins.mapAttrs (system: pkgs: {
+        chromium = pkgs.chromium;
         nmm-ocaml = inputs.nmm-ocaml.packages.${system}.default;
         insert-links-and-images = inputs.insert-links-and-images.packages.${system}.default;
         iosevka-custom = inputs.iosevka-custom.packages.${system}.default;
@@ -43,6 +44,7 @@
       default = pkgs.symlinkJoin {
         name = "nmm-ocaml-init";
         paths = with mypkgs.${system}; [
+          chromium
           nmm-ocaml
           insert-links-and-images
           iosevka-custom
