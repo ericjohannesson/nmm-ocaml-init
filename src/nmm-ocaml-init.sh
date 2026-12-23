@@ -66,6 +66,16 @@ $name.blind.pdf: $name.blind.html
 		--no-sandbox \\
 		--print-to-pdf=$name.blind.pdf $name.blind.html
 
+$name.plain.pdf: $name.plain.html
+	chromium --headless \\
+		--disable-gpu \\
+		--no-sandbox \\
+		--print-to-pdf=$name.plain.pdf $name.plain.html
+
+$name.plain.html: $name.nmm
+	nmm-ocaml html-of-nmm \\
+		$name.nmm > $name.plain.html
+
 $name.html: $name.iosevka.html
 	make-subset-font-css $name.iosevka.html $name.iosevka.html \\
 		> $name.html
