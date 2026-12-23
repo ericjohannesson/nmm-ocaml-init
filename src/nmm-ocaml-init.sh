@@ -39,7 +39,7 @@ echo \
 default: $name.txt $name.html $name.pdf
 
 clean:
-	rm -f *.txt *.html *.pdf iosevka.css
+	rm -f *.txt *.html *.pdf iosevka.css iosevka-subset.css
 
 format: $name.nmm
 	nmm-ocaml nmm-of-nmm --trim $name.nmm > $name.format.nmm
@@ -72,30 +72,25 @@ $name.plain.pdf: $name.plain.html
 		--no-sandbox \\
 		--print-to-pdf=$name.plain.pdf $name.plain.html
 
+$name.html: $name.nmm $name.css iosevka-subset.css
+	nmm-ocaml html-of-nmm \\
+		--internal-css $name.css \\
+		--internal-css iosevka-subset.css \\
+		$name.nmm > $name.html
+
 $name.plain.html: $name.nmm
 	nmm-ocaml html-of-nmm \\
 		$name.nmm > $name.plain.html
 
-$name.html: $name.iosevka.html
-	make-subset-font-css $name.iosevka.html $name.iosevka.html \\
-		> $name.html
-
 $name.blind.html: $name.blind.iosevka.html
-	make-subset-font-css $name.blind.iosevka.html $name.blind.iosevka.html \\
-		> $name.blind.html
-
-$name.iosevka.html: $name.nmm $name.css iosevka.css
-	nmm-ocaml html-of-nmm \\
-		--internal-css $name.css \\
-		--internal-css iosevka.css \\
-		$name.nmm | insert-links-and-images > $name.iosevka.html
-
-$name.blind.iosevka.html: $name.nmm $name.css iosevka.css
 	nmm-ocaml html-of-nmm \\
 		--blind \\
 		--internal-css $name.css \\
-		--internal-css iosevka.css \\
-		$name.nmm | insert-links-and-images > $name.blind.iosevka.html
+		--internal-css iosevka-subset.css \\
+		$name.nmm > $name.blind.html
+
+iosevka-subset.css: $name.nmm iosevka.css
+	make-subset-font-css $name.nmm iosevka.css > iosevka-subset.css
 
 iosevka.css:
 	iosevka-custom-css 'iosevka' > iosevka.css
@@ -110,6 +105,7 @@ echo \
 *.html
 *.pdf
 iosevka.css
+iosevka-subset.css
 " > .gitignore
 
 # css
