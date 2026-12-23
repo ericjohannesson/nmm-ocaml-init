@@ -23,7 +23,7 @@ TITLE:
 	$name
 
 AUTHOR:
-	Your Name
+	Some Author
 
 DATE:
 	auto
