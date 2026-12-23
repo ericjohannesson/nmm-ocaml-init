@@ -16,6 +16,7 @@ This will create a folder named <project-name> with the following structure:
 ```
 <project-name>
     ├── flake.nix
+    ├── .gitignore
     ├── Makefile
     ├── README.md
     ├── shell.nix
