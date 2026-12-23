@@ -12,7 +12,7 @@ get started with a project by running
 ```
 nmm-ocaml-init <project-name>
 ```
-This will create a folder named <project-name> with the following structure:
+This will create a folder with the following structure:
 ```
 <project-name>
     ├── flake.nix
