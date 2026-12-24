@@ -82,7 +82,7 @@ $name.plain.html: $name.nmm
 	nmm-ocaml html-of-nmm \\
 		$name.nmm > $name.plain.html
 
-$name.blind.html: $name.blind.iosevka.html
+$name.blind.html: $name.nmm $name.css iosevka-subset.css
 	nmm-ocaml html-of-nmm \\
 		--blind \\
 		--internal-css $name.css \\
