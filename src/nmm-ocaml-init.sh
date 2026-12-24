@@ -76,7 +76,7 @@ $name.html: $name.nmm $name.css iosevka-subset.css
 	nmm-ocaml html-of-nmm \\
 		--internal-css $name.css \\
 		--internal-css iosevka-subset.css \\
-		$name.nmm > $name.html
+		$name.nmm | insert-links-and-images > $name.html
 
 $name.plain.html: $name.nmm
 	nmm-ocaml html-of-nmm \\
@@ -87,7 +87,7 @@ $name.blind.html: $name.blind.iosevka.html
 		--blind \\
 		--internal-css $name.css \\
 		--internal-css iosevka-subset.css \\
-		$name.nmm > $name.blind.html
+		$name.nmm | insert-links-and-images > $name.blind.html
 
 iosevka-subset.css: $name.nmm iosevka.css
 	make-subset-font-css $name.nmm iosevka.css > iosevka-subset.css
