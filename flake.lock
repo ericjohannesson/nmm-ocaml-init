@@ -86,11 +86,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797869951,
-        "narHash": "sha256-E0IXiDwCPl5iC6gNiFEuTp7n+rvN17pfRJjtqv1SdqY=",
+        "lastModified": 1798205905,
+        "narHash": "sha256-npIOqE9xbNuD/i0AD/eK+/XUkg4iL3L5s0/bmmeCDMQ=",
         "owner": "ericjohannesson",
         "repo": "nmm-ocaml",
-        "rev": "502afd741f9137373679a5d4b92e5160db5d6727",
+        "rev": "7c5185a583f847a79b0262bfbc3267b57a8d29f3",
         "type": "github"
       },
       "original": {
